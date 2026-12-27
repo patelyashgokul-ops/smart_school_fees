@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+school_year_billing,year billing,school.year,smart_school_fees.group_billing,r,
+school_grade_billing,grade billing,school.grade,smart_school_fees.group_billing,r,
+school_enrollment_billing,enrollment billing,school.enrollment,smart_school_fees.group_billing,r,
+school_fee_plan_school,fee.plan school,school.fee.plan,,crud,"[('company_id', 'in', company_ids)]"
+school_fee_plan_billing,fee.plan billing,school.fee.plan,smart_school_fees.group_billing,cru,
+school_fee_line_school,fee.line school,school.fee.line,,crud,"[('company_id', 'in', company_ids)]"
+school_fee_line_billing,fee.line billing,school.fee.line,smart_school_fees.group_billing,crud,
+school_billing_run_school,billing.run school,school.billing.run,,crud,"[('company_id', 'in', company_ids)]"
+school_billing_run_billing,billing.run billing,school.billing.run,smart_school_fees.group_billing,cru,

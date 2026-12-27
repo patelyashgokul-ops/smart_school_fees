@@ -1,0 +1,139 @@
+<odoo>
+  <menuitem id="menu_fees" parent="smart_school_core.menu_school" name="Fees" sequence="30"/>
+  <record id="view_fee_plan_list" model="ir.ui.view">
+    <field name="name">school.fee.plan.list</field>
+    <field name="model">school.fee.plan</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="version"/>
+        <field name="grade_id"/>
+        <field name="year_id"/>
+        <field name="currency_id"/>
+        <field name="total"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_fee_plan_form" model="ir.ui.view">
+    <field name="name">school.fee.plan.form</field>
+    <field name="model">school.fee.plan</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="alert alert-info" role="alert">Set one due date for all items in an installment. Check income accounts and any applicable sales taxes before billing.</div>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="version"/>
+              <field name="grade_id"/>
+            </group>
+            <group>
+              <field name="year_id"/>
+              <field name="currency_id"/>
+              <field name="total"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+          <separator string="Components by installment"/>
+          <field name="line_ids">
+            <list editable="bottom">
+              <field name="installment"/>
+              <field name="due_date"/>
+              <field name="name"/>
+              <field name="amount"/>
+              <field name="account_id"/>
+              <field name="tax_ids" widget="many2many_tags"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_fee_plan_search" model="ir.ui.view">
+    <field name="name">school.fee.plan.search</field>
+    <field name="model">school.fee.plan</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="year_id"/>
+        <field name="grade_id"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_fee_plan" model="ir.actions.act_window">
+    <field name="name">Fee plans</field>
+    <field name="res_model">school.fee.plan</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_fee_plan" parent="menu_fees" action="action_fee_plan" sequence="5"/>
+  <record id="view_billing_run_list" model="ir.ui.view">
+    <field name="name">school.billing.run.list</field>
+    <field name="model">school.billing.run</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="enrollment_id"/>
+        <field name="plan_id"/>
+        <field name="installment"/>
+        <field name="invoice_id"/>
+        <field name="state"/>
+        <field name="billed"/>
+        <field name="credits"/>
+        <field name="balance"/>
+        <field name="currency_id"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_billing_run_form" model="ir.ui.view">
+    <field name="name">school.billing.run.form</field>
+    <field name="model">school.billing.run</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_prepare" type="object" string="Prepare invoice" class="btn-primary" invisible="invoice_id"/>
+          <button name="action_prepare" type="object" string="Open invoice" class="btn-primary" invisible="not invoice_id"/>
+          <button name="action_receipts" type="object" string="Payment receipts" class="btn-primary" invisible="state != 'posted'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="alert">Review and post the invoice in Accounting. Use Pay to apply a receipt. The balance follows posted invoices, linked credit notes and reconciliations.</div>
+          <group>
+            <group>
+              <field name="enrollment_id" readonly="id"/>
+              <field name="plan_id" readonly="id"/>
+              <field name="installment" readonly="id"/>
+              <field name="invoice_date" readonly="id"/>
+              <field name="invoice_id"/>
+            </group>
+            <group>
+              <field name="currency_id"/>
+              <field name="billed"/>
+              <field name="credits"/>
+              <field name="balance"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </group>
+          </group>
+          <separator string="Current allocations"/>
+          <field name="settlement" nolabel="1"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_billing_run_search" model="ir.ui.view">
+    <field name="name">school.billing.run.search</field>
+    <field name="model">school.billing.run</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="enrollment_id"/>
+        <field name="plan_id"/>
+        <field name="invoice_id"/>
+        <field name="state"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_billing_run" model="ir.actions.act_window">
+    <field name="name">Student fees</field>
+    <field name="res_model">school.billing.run</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_billing_run" parent="menu_fees" action="action_billing_run" sequence="10"/>
+</odoo>
